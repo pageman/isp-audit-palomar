@@ -1,0 +1,13 @@
+name = "isp-audit"
+defaultTargets = ["IspAudit"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "bcc06535f883616dc5bbe0d6717b96c876d316f6"
+
+[[lean_lib]]
+name = "IspAudit"
