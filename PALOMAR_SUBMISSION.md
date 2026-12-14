@@ -4,10 +4,11 @@ This file says what has been done, what is left, and exactly how each remaining 
 performed. It is written for a person with a GitHub account, a Palomar account, and the
 repository in front of them.
 
-State as of 2026-12-14 08:27 UTC: **the package is submitted and mechanically verified.** The
-registry's own verification run passed with no errors and no warnings; the editorial review is
-queued and the submission is waiting for it. Nothing is registered: registration is the author's
-decision and happens only after the review has been read.
+State as of 2026-12-14 14:40 UTC: **the package is submitted and mechanically verified, and the
+registry's editorial review then rejected it.** The verification run passed with no errors and no
+warnings; the editorial review identified blocking problems, and the registry refuses to register a
+review that does. Nothing is registered, and there is no registry entry, permalink or badge for this
+package. The remedy is a strengthened package and a fresh submission, which is the author's decision.
 
 ## 0. What is ready
 
@@ -24,8 +25,9 @@ decision and happens only after the review has been read.
 | Palomar verification (the registry's own run) | run `49241657554`: conclusion `success`, report `status: pass`, `errors: []`, `warnings: []` |
 | Kernels that accepted the export | `con-ron` (12632 declarations, `--verified`) and NanoDa (advisory) |
 | Licence | declared `CC-BY-SA-4.0`; detected `CC-BY-SA-4.0` |
-| Proof artifacts | the `palomar-verify-…` tag is deleted; the secret gist remains and must be deleted by an account that can delete gists |
+| Proof artifacts | the `palomar-verify-…` tag is deleted, and the secret gist was deleted on 14 December 2026 |
 | Editorial review | **done — rejected** (2026-12-14 11:04 UTC); digest `e6203eca…` |
+| Metadata correction | `formalization.yaml` no longer calls the ten propositions new, and now records the review's outcome; corrected in a commit after the submitted one |
 | Registration (`POST /register`) | **refused**: the registry will not register a review that identified blocking problems |
 
 The verification report is public, as the registry's workflow is public:
