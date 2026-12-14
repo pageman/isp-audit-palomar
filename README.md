@@ -93,6 +93,12 @@ increment as the others.
 | `PALOMAR_SUBMISSION.md` | the intake, preflight and registration runbook |
 | `LICENSE`, `NOTICE` | CC BY-SA 4.0, and the credits |
 
+Every Lean file here carries the **bare** `module` keyword. Lean 4.37's module system takes the
+module name from the file path, so `IspAudit/Challenge.lean` *is* the module `IspAudit.Challenge`;
+the named form (`module IspAudit.Challenge`) is a syntax error at this toolchain. The registry's own
+header check (`scripts/source_requirements.py`, `has_module_header`) accepts the keyword either way,
+but only the bare form compiles.
+
 ## Checking it yourself
 
 ~~~bash
