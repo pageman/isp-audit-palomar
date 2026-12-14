@@ -69,7 +69,10 @@ COMPILED_SUFFIXES = (
     ".olean", ".ilean", ".a", ".bc", ".dll", ".dylib", ".o", ".obj", ".so", ".trace",
 )
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
-MODULE_RE = re.compile(r"^module\s+[A-Za-z_][A-Za-z0-9_']*(\.[A-Za-z_][A-Za-z0-9_']*)*$")
+# Lean 4.37's module system takes the module name from the file path, so the
+# header is the bare keyword.  The named form ('module IspAudit.Challenge') is
+# rejected by the pinned toolchain; the registry's own checker accepts either.
+MODULE_RE = re.compile(r"^module(\s+[A-Za-z_][A-Za-z0-9_']*(\.[A-Za-z_][A-Za-z0-9_']*)*)?$")
 THEOREM_RE = re.compile(r"^theorem\s+([A-Za-z_][A-Za-z0-9_'.]*)")
 SORRY_RE = re.compile(r"\bsorry\b")
 IMPORT_RE = re.compile(r"^[ \t]*(?:public\s+|meta\s+)?import\s+(.+)$", re.M)
@@ -436,7 +439,7 @@ def mutate_extra_theorem(root):
 def mutate_module_header(root):
     path = os.path.join(root, SOLUTION)
     text = read(path)
-    text = text.replace("module IspAudit.Solution", "-- module IspAudit.Solution", 1)
+    text = text.replace("\nmodule\n", "\n-- module\n", 1)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(text)
 
