@@ -30,6 +30,13 @@ submitted repository and requires a `module` header and a length under 10,000 li
 repository that also carried the audit bundle's cards (which are deliberately un-modified
 evidence, with fixed line anchors) would be refused at intake.
 
+Every Lean file in the package carries the **bare** `module` keyword. Lean 4.37's module system takes
+the module name from the file path, so `IspAudit/Challenge.lean` *is* the module `IspAudit.Challenge`;
+the named form (`module IspAudit.Challenge`) is a syntax error at the pinned toolchain — Lean reports
+"unexpected identifier; expected command" and then refuses the `public import` that follows it. The
+registry's own `has_module_header` accepts the keyword in either form, so the bare form is both the
+only form that compiles and a form the registry accepts.
+
 * name: `isp-audit-palomar` under the `pageman` account;
 * public;
 * one branch, `main`;
