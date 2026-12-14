@@ -18,7 +18,7 @@
    `check_package.py` checks that identity, that this file carries exactly one `sorry` per
    compared theorem, that the Solution carries none, and that this file's only import is Mathlib. -/
 
-module IspAudit.Challenge
+module
 
 public import Mathlib
 
