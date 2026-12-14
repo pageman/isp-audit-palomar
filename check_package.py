@@ -192,6 +192,23 @@ def check_module_headers(root):
     return problems
 
 
+PUBLIC_SECTION_RE = re.compile(r"^(@\[expose\]\s+)?public section$")
+
+
+def check_public_section(root):
+    """A module's declarations reach an importer only when they sit in a public
+    section.  Without one the Comparator's export of the Challenge fails with
+    'Constant ... not found in environment', while the files still elaborate --
+    which is why the rule has to be checked here.
+    """
+    problems = []
+    for path in lean_files(root):
+        code = strip_comments(read(path))
+        if not any(PUBLIC_SECTION_RE.match(line.strip()) for line in code.split("\n")):
+            problems.append("%s has no public section" % rel(root, path))
+    return problems
+
+
 def check_challenge_imports(root):
     problems = []
     code = strip_comments(read(os.path.join(root, CHALLENGE)))
@@ -377,6 +394,7 @@ def rel(root, path):
 
 CHECKS = (
     ("module headers", check_module_headers),
+    ("public sections", check_public_section),
     ("Challenge imports", check_challenge_imports),
     ("Comparator configuration", check_comparator),
     ("theorem sets", check_theorem_sets),
@@ -444,6 +462,14 @@ def mutate_module_header(root):
         handle.write(text)
 
 
+def mutate_public_section(root):
+    path = os.path.join(root, SOLUTION)
+    text = read(path)
+    text = text.replace("@[expose] public section\n", "", 1)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text)
+
+
 def mutate_comparator_key(root):
     path = os.path.join(root, COMPARATOR)
     with open(path, encoding="utf-8") as handle:
@@ -491,6 +517,7 @@ MUTATIONS = (
     ("a non-Mathlib import in the Challenge", mutate_import, "imports 'Minimal.Lemma2'"),
     ("a theorem the Comparator does not name", mutate_extra_theorem, "states card_extra, which comparator.json does not name"),
     ("a missing module header", mutate_module_header, "no module header"),
+    ("a missing public section", mutate_public_section, "no public section"),
     ("an unknown Comparator key", mutate_comparator_key, "keys the registry does not accept"),
     ("a forbidden axiom", mutate_axiom, "axioms the registry forbids"),
     ("a short manifest revision", mutate_manifest, "not pinned to a full 40-character commit"),
