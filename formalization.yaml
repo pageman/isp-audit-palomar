@@ -1,0 +1,236 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Quantitative certificates for an audited invariant-subspace paper"
+  description: >-
+    Ten propositions from the audit of a claimed counterexample to the invariant subspace
+    problem on l2 (a Mathur-Gupta preprint, arXiv:2612.12033) and of the Lean 4 artifact that
+    accompanies it (anthropics/formal-math, isp-hilbert-spaces). They certify the paper’s
+    tightest numerical leaf (7/8 - sqrt(2)/4 > 1/2, together with the exact admissible range of
+    the projection-error constant), identify the inequality that the paper’s proof of Reach
+    actually needs (2q <= d) and show that the audited artifact’s statement of its own Lemma 3.2
+    does not license that proof (q = 3, d = 2 is a counterexample), and record two negative
+    controls: that the factor 2 in the artifact’s limit step is real, and that an approximate
+    operator identity does not entail an exact one. These are audit propositions. They neither
+    assert nor deny the audited paper’s theorem, and they do not formalize it.
+  authors:
+    - "Paul Pajo"
+  responsible_maintainers:
+    - "Paul Pajo"
+  license: "CC-BY-SA-4.0"
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "A bounded operator on l2 without non-trivial closed invariant subspaces (the audited paper)"
+    authors:
+      - "Mathur"
+      - "Gupta"
+    id: "arXiv:2612.12033"
+    type: "article"
+    location: "sections 3 and 5"
+    relationship: "background"
+    note: >-
+      The paper under audit. These propositions check its numerical leaf (section 5),
+      identify the inequality its proof of Reach uses (section 3), and give a counterexample
+      showing that the formalized statement of its Lemma 3.2 does not suffice for that proof.
+      The paper’s theorem itself is not formalized here and is neither asserted nor denied.
+    author_endorsement: "not-contacted"
+  - title: "anthropics/formal-math, isp-hilbert-spaces (the audited Lean 4 artifact)"
+    id: "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces"
+    type: "other"
+    location: "Minimal/Lemma1.lean, Minimal/Lemma2.lean, Minimal/Limit.lean, Minimal/Tower.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    note: >-
+      The Lean 4 development under audit. It is referenced as the subject of the audit, not
+      as a dependency: no file of it is imported here, and the audited artifact is not
+      redistributed in this repository.
+    author_endorsement: "not-contacted"
+  - title: "Audit propositions, cards D1.1, D3.1 and D5.1 of the formalization-audit-isp bundle"
+    authors:
+      - "Paul Pajo"
+    id: "https://github.com/pageman/formalization-audit-isp/tree/f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439/cards"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      These ten propositions are new: they are the audit bundle’s own cards, transcribed into
+      this project. The card files supply the statements and the proofs; the cards’
+      statements that name the audited artifact’s definitions are not part of this project
+      (see README.md).
+
+classification:
+  arxiv:
+    - "math.FA"
+  msc2020:
+    - "47A05"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "MiniMax (M3)"
+        - "Google Gemini (Neon)"
+      framework: "MCode (MiniMax Code)"
+      tool_setup: >-
+        A Lean 4 toolchain (leanprover/lean4:v4.37.0-rc2) with Mathlib pinned at
+        bcc06535f883616dc5bbe0d6717b96c876d316f6, the Lean kernel and the Palomar
+        Comparator (lake comparator) for the mechanical check, and GitHub Actions running
+        Palomar’s own reusable preflight workflow (PalomarRegistry/PalomarSubmission at
+        e54accd4d2753bddebc7a485cad6f6ca73ec6df5).
+      prompting_notes: >-
+        The propositions were selected from the audit bundle’s cards by an AI system under
+        human supervision, transcribed into the Challenge/Solution pair, and then checked
+        mechanically; every statement was read against the card it came from by the human
+        author.
+      cost:
+        wall_time: "not separately metered"
+      notes: >-
+        The AI systems named above produced the transcription, the proofs carried over from
+        the cards, and the first drafts of the prose. They are not contributors and they are
+        not the author of the mathematics; the human author is responsible for every
+        statement, proof and claim here.
+  spend_usd: "not separately metered"
+  notes: >-
+    A static checker, check_package.py, accompanies the project and verifies the local
+    invariants (statement identity between the two files, the absence of unresolved sorries
+    in the proof development, the Challenge’s import closure, the Comparator configuration,
+    the module headers and the licence and manifest pins). It cannot replace the kernel check;
+    that is Palomar’s preflight.
+
+status:
+  scope: >-
+    Ten self-contained propositions. Their statements use Mathlib’s vocabulary only, because
+    the registry requires the Challenge to import nothing outside Lean core and the
+    allow-listed canonical repositories. The audit bundle’s propositions that name the
+    audited artifact’s own definitions are out of scope for this reason, and are documented
+    in README.md rather than omitted silently.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "IspAudit.card_sqrt2_lt_three_halves"
+      file: "IspAudit/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "IspAudit.card_reach_margin"
+      file: "IspAudit/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "IspAudit.card_reach_margin_stable"
+      file: "IspAudit/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "IspAudit.card_reach_margin_exact"
+      file: "IspAudit/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "IspAudit.card_paper_epsilon_ok"
+      file: "IspAudit/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "IspAudit.card_reach_needs_two_q_le_d"
+      file: "IspAudit/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "IspAudit.card_control_lemma32_statement_is_insufficient"
+      file: "IspAudit/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "IspAudit.card_lemma31_bound_in_paper_indexing"
+      file: "IspAudit/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "IspAudit.card_control_2delta_is_not_delta"
+      file: "IspAudit/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "IspAudit.card_control_approximate_does_not_force_exact"
+      file: "IspAudit/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    The statements are transcribed from the audit bundle’s cards with the audited artifact’s
+    own vocabulary removed, because a Challenge that named the artifact’s definitions could
+    not be audited independently of that artifact. The propositions are therefore stated
+    about the numbers and operators the paper and the artifact use, and not about the
+    artifact’s data structures. The proofs are the cards’ proofs, unchanged; the cards’
+    propositions that could not be transcribed this way are listed in README.md rather than
+    paraphrased.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Every statement was read against the card it was transcribed from by the human author,
+    and the whole pair is checked mechanically by the Lean kernel and by Palomar’s Comparator.
+    No third party has reviewed the mathematics; the registry’s editorial review is
+    separate and pending.
+
+alignment:
+  namespace: "IspAudit"
+  statements:
+    - source: "paper section 5, Fibers: 7/8 - sqrt(2)/4 > 1/2"
+      lean: "IspAudit.card_reach_margin"
+      module: "IspAudit.Solution"
+      status: "proved"
+    - source: "paper section 5: sqrt(2) < 3/2"
+      lean: "IspAudit.card_sqrt2_lt_three_halves"
+      module: "IspAudit.Solution"
+      status: "proved"
+    - source: "paper section 5, Fibers with an arbitrary projection error epsilon"
+      lean: "IspAudit.card_reach_margin_stable"
+      module: "IspAudit.Solution"
+      status: "proved"
+    - source: "the admissible range of epsilon, exactly"
+      lean: "IspAudit.card_reach_margin_exact"
+      module: "IspAudit.Solution"
+      status: "proved"
+    - source: "paper section 5, epsilon = 1/8"
+      lean: "IspAudit.card_paper_epsilon_ok"
+      module: "IspAudit.Solution"
+      status: "proved"
+    - source: "paper section 3: the inequality the proof of Reach uses"
+      lean: "IspAudit.card_reach_needs_two_q_le_d"
+      module: "IspAudit.Solution"
+      status: "proved"
+    - source: "paper section 3: the formalized statement of Lemma 3.2 does not suffice"
+      lean: "IspAudit.card_control_lemma32_statement_is_insufficient"
+      module: "IspAudit.Solution"
+      status: "proved"
+    - source: "paper section 3, Lemma 3.1 in the paper indexing"
+      lean: "IspAudit.card_lemma31_bound_in_paper_indexing"
+      module: "IspAudit.Solution"
+      status: "proved"
+    - source: "paper section 5 versus the artifact: the factor 2 in the limit step"
+      lean: "IspAudit.card_control_2delta_is_not_delta"
+      module: "IspAudit.Solution"
+      status: "proved"
+    - source: "paper section 1 versus the artifact: approximate does not entail exact"
+      lean: "IspAudit.card_control_approximate_does_not_force_exact"
+      module: "IspAudit.Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Mathlib (Apache-2.0) and the Lean 4 toolchain. The audited paper and the audited
+  artifact are the subject of the audit, not dependencies: neither is imported or
+  redistributed here. The propositions and their proofs come from the audit bundle
+  formalization-audit-isp. The AI systems MiniMax (M3) and Google Gemini (Neon) produced
+  first drafts under human supervision; they are not contributors.
