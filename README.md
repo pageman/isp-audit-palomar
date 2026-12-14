@@ -93,11 +93,22 @@ increment as the others.
 | `PALOMAR_SUBMISSION.md` | the intake, preflight and registration runbook |
 | `LICENSE`, `NOTICE` | CC BY-SA 4.0, and the credits |
 
-Every Lean file here carries the **bare** `module` keyword. Lean 4.37's module system takes the
-module name from the file path, so `IspAudit/Challenge.lean` *is* the module `IspAudit.Challenge`;
-the named form (`module IspAudit.Challenge`) is a syntax error at this toolchain. The registry's own
-header check (`scripts/source_requirements.py`, `has_module_header`) accepts the keyword either way,
-but only the bare form compiles.
+Every Lean file here carries the **bare** `module` keyword and an `@[expose] public section`. Both
+are required by Lean 4.37's module system, and both were found by building the package at its own
+pin, not by reading about it:
+
+* the header is the bare keyword — the module name comes from the file path, so `IspAudit/Challenge.lean`
+  *is* the module `IspAudit.Challenge`; the named form (`module IspAudit.Challenge`) is a syntax error
+  at this toolchain ("unexpected identifier; expected command"). The registry's own header check
+  (`scripts/source_requirements.py`, `has_module_header`) accepts the keyword either way, so only the
+  bare form is usable;
+* the declarations sit in a **public section** — in this module system a module's declarations are
+  not visible to an importer unless they are in a public section. Without it the files still
+  elaborate, the build succeeds, and the Comparator then fails at the export:
+  `Constant IspAudit.card_sqrt2_lt_three_halves not found in environment`. Mathlib writes
+  `@[expose] public section` in every file for the same reason.
+
+`check_package.py` now checks both, each with a negative control.
 
 ## Checking it yourself
 
