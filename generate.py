@@ -230,12 +230,17 @@ def render_proof(proof, is_challenge):
 
 def render_file(header, is_challenge):
     out = [header]
-    out.append("module IspAudit.%s" % ("Challenge" if is_challenge else "Solution"))
+    # Lean 4.37's module system: the header is the bare keyword, the module name
+    # comes from the file path, and a module's declarations are only visible to
+    # importers when they sit in a public section.  Mathlib writes exactly this.
+    out.append("module")
     out.append("")
     out.append("public import Mathlib")
     out.append("")
     out.append("open Polynomial Module Filter Topology")
     out.append("open scoped InnerProductSpace BigOperators")
+    out.append("")
+    out.append("@[expose] public section")
     out.append("")
     out.append("noncomputable section")
     out.append("")
