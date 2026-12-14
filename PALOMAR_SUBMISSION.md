@@ -37,6 +37,13 @@ the named form (`module IspAudit.Challenge`) is a syntax error at the pinned too
 registry's own `has_module_header` accepts the keyword in either form, so the bare form is both the
 only form that compiles and a form the registry accepts.
 
+The second requirement is that each file's declarations sit in an `@[expose] public section`. In Lean
+4.37's module system a module's declarations do not reach an importer otherwise. The files still
+elaborate and the build still succeeds without it, but the Comparator's export then fails with
+`Constant IspAudit.card_sqrt2_lt_three_halves not found in environment`. Mathlib writes
+`@[expose] public section` in every file. The package's checker now tests for it, with its own
+negative control.
+
 * name: `isp-audit-palomar` under the `pageman` account;
 * public;
 * one branch, `main`;
