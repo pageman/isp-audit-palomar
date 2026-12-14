@@ -25,6 +25,8 @@ public import Mathlib
 open Polynomial Module Filter Topology
 open scoped InnerProductSpace BigOperators
 
+@[expose] public section
+
 noncomputable section
 
 namespace IspAudit
