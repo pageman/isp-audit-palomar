@@ -56,10 +56,17 @@ sources:
     type: "original-proof"
     relationship: "other"
     note: >-
-      These ten propositions are new: they are the audit bundle’s own cards, transcribed into
-      this project. The card files supply the statements and the proofs; the cards’
-      statements that name the audited artifact’s definitions are not part of this project
-      (see README.md).
+      These ten propositions are the audit bundle’s own cards, transcribed into this project;
+      the card files supply the statements and the proofs. They are not claimed to be new
+      mathematics. One of them restates a numerical bound the audited artifact already proves,
+      and another restates the audited paper’s own numerical leaf; what the set contributes is
+      the certificate form, the transcription, and the three negative controls. Where
+      mathematical novelty remains is unknown, and this submission does not claim it: the
+      registry’s editorial review of 14 December 2026 held that the submitted declarations
+      establish scalar bounds and generic counterexamples but do not establish a consequence
+      for the audited construction substantial enough for a research note, and that review was
+      not registered, so this package is not a registry entry. The cards’ statements that name
+      the audited artifact’s definitions are not part of this project (see README.md).
 
 classification:
   arxiv:
@@ -176,13 +183,19 @@ fidelity:
     paraphrased.
 
 review:
-  status: "self-assessed"
+  status: "registry-editorial-review-rejected"
   reviewers: []
   notes: >-
     Every statement was read against the card it was transcribed from by the human author,
     and the whole pair is checked mechanically by the Lean kernel and by Palomar’s Comparator.
-    No third party has reviewed the mathematics; the registry’s editorial review is
-    separate and pending.
+    No human has reviewed the mathematics. The registry’s editorial review was carried out on
+    14 December 2026 and identified blocking problems: the compared declarations establish
+    scalar bounds and generic counterexamples, but do not establish a consequence for the
+    audited construction substantial enough for a research note. A review that identifies blocking
+    problems is not registered, and this one was not: there is no registry entry, permalink or
+    badge for this package. The review’s fifth comment is the one this file previously got wrong
+    (the source note called all ten propositions new), and it is corrected above. The review text
+    itself is not published, so only its conclusions are recorded here.
 
 alignment:
   namespace: "IspAudit"
