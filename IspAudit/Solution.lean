@@ -11,7 +11,7 @@
    This file imports Mathlib only, and so does the Challenge.  The proofs of these ten
    propositions need nothing else. -/
 
-module IspAudit.Solution
+module
 
 public import Mathlib
 
