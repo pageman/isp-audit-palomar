@@ -1,0 +1,23 @@
+{
+  "challenge_module": "IspAudit.Challenge",
+  "solution_module": "IspAudit.Solution",
+  "theorem_names": [
+    "IspAudit.card_sqrt2_lt_three_halves",
+    "IspAudit.card_reach_margin",
+    "IspAudit.card_reach_margin_stable",
+    "IspAudit.card_reach_margin_exact",
+    "IspAudit.card_paper_epsilon_ok",
+    "IspAudit.card_reach_needs_two_q_le_d",
+    "IspAudit.card_control_lemma32_statement_is_insufficient",
+    "IspAudit.card_lemma31_bound_in_paper_indexing",
+    "IspAudit.card_control_2delta_is_not_delta",
+    "IspAudit.card_control_approximate_does_not_force_exact"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
