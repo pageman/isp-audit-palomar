@@ -4,9 +4,10 @@ This file says what has been done, what is left, and exactly how each remaining 
 performed. It is written for a person with a GitHub account, a Palomar account, and the
 repository in front of them.
 
-State as of 2026-12-14: **the package is built and locally checked; nothing has been submitted
-to the registry yet.** The mechanical preflight has not been run, because the repository for it
-did not exist until now.
+State as of 2026-12-14 08:27 UTC: **the package is submitted and mechanically verified.** The
+registry's own verification run passed with no errors and no warnings; the editorial review is
+queued and the submission is waiting for it. Nothing is registered: registration is the author's
+decision and happens only after the review has been read.
 
 ## 0. What is ready
 
@@ -15,12 +16,27 @@ did not exist until now.
 | `IspAudit/Challenge.lean` (10 propositions, `sorry`) | written |
 | `IspAudit/Solution.lean` (the same 10, proved) | written |
 | `comparator.json`, `formalization.yaml`, project files, licences | written |
-| `check_package.py --self-test` | 11 negative controls fire; the package passes |
-| GitHub repository for the submission | **to be created** |
-| Palomar mechanical preflight (GitHub Actions) | **not run** |
-| Palomar intake (`POST /api/submit` … `POST /api/verify`) | **not run** |
-| Editorial review | pending |
+| `check_package.py --self-test` | 12 negative controls fire; the package passes |
+| GitHub repository for the submission | created: `pageman/isp-audit-palomar` |
+| Submitted commit | `96aacc76a6d683534762c29065c3b1885152d540` |
+| Palomar mechanical preflight (GitHub Actions) | run `49240793476`: `status: pass` |
+| Palomar intake (`POST /api/submit` … `POST /api/verify`) | done; `submission_id k7mx6ujf6tr7` |
+| Palomar verification (the registry's own run) | run `49241657554`: conclusion `success`, report `status: pass`, `errors: []`, `warnings: []` |
+| Kernels that accepted the export | `con-ron` (12632 declarations, `--verified`) and NanoDa (advisory) |
+| Licence | declared `CC-BY-SA-4.0`; detected `CC-BY-SA-4.0` |
+| Proof artifacts | the `palomar-verify-…` tag is deleted; the secret gist remains and must be deleted by an account that can delete gists |
+| Editorial review | queued; status `awaiting-review` |
 | Registration (`POST /register`) | pending, and only on the author's instruction |
+
+The verification report is public, as the registry's workflow is public:
+<https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554>. It carries the
+repository, the commit and the authorisation relationship, and no review text: the review stays
+private until the submitter chooses to register it.
+
+An unsandboxed local `lake comparator` run against the same commit and the same
+`comparator.json` also returned `judgement: accepted`, with the statement comparison, the axiom
+check and both kernel replays succeeding. That run is a local check, not the registry's
+verdict, and it is not a mathematical claim: a green build is not correctness.
 
 ## 1. The repository
 
